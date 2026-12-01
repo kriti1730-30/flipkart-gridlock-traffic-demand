@@ -1,0 +1,46 @@
+{
+  "model": "CatBoostRegressor x5 (KFold, shuffle, seed 42), mean of folds, clipped to [0, 1]",
+  "cv_r2": 0.9431,
+  "cv_mae": 0.02176,
+  "fold_r2": [
+    0.94338,
+    0.94396,
+    0.94375,
+    0.9402,
+    0.944
+  ],
+  "competition_score": 94.31,
+  "n_train_rows": 77299,
+  "features": [
+    "geohash",
+    "geo_p4",
+    "geo_p5",
+    "hour",
+    "minute",
+    "time_slot",
+    "hour_sin",
+    "hour_cos",
+    "slot_sin",
+    "slot_cos",
+    "lat",
+    "lon",
+    "RoadType",
+    "NumberofLanes",
+    "LargeVehicles",
+    "Landmarks",
+    "Temperature",
+    "Weather"
+  ],
+  "cat_features": [
+    "geohash",
+    "geo_p4",
+    "geo_p5",
+    "hour",
+    "minute",
+    "time_slot",
+    "RoadType",
+    "LargeVehicles",
+    "Landmarks",
+    "Weather"
+  ]
+}

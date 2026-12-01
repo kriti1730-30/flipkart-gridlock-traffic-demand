@@ -1,0 +1,5 @@
+geohash,day,timestamp,RoadType,NumberofLanes,LargeVehicles,Landmarks,Temperature,Weather
+qp02z9,49,8:30,Highway,4,Allowed,Yes,24.5,Sunny
+qp03w4,49,18:15,Street,2,Not Allowed,No,,Rainy
+qp0936,49,0:45,,1,Not Allowed,No,12.0,
+qp09jb,49,13:0,Residential,3,Allowed,Yes,30.1,Cloudy

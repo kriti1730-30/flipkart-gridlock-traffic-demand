@@ -1,0 +1,11 @@
+# Challenge data is not redistributed: put train.csv / test.csv here yourself
+dataset/*.csv
+# Model weights (~260 MB) live on the Hugging Face Hub: python scripts/download_model.py
+models/*.cbm
+outputs/
+catboost_info/
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.gradio/
