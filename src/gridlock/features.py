@@ -6,9 +6,33 @@ code runs at training time and at inference time.
 """
 from __future__ import annotations
 
-import geohash2
 import numpy as np
 import pandas as pd
+
+try:
+    import geohash2
+except ImportError:  # e.g. Kaggle images; the fallback below uses the same arithmetic
+    geohash2 = None
+
+_BASE32 = "0123456789bcdefghjkmnpqrstuvwxyz"
+_DECODE = {c: i for i, c in enumerate(_BASE32)}
+
+
+def _decode_exactly(gh: str) -> tuple[float, float]:
+    """Bit-for-bit port of geohash2.decode_exactly (cell centre only)."""
+    lat_iv, lon_iv = (-90.0, 90.0), (-180.0, 180.0)
+    is_even = True
+    for c in gh:
+        cd = _DECODE[c]
+        for mask in (16, 8, 4, 2, 1):
+            if is_even:
+                mid = (lon_iv[0] + lon_iv[1]) / 2
+                lon_iv = (mid, lon_iv[1]) if cd & mask else (lon_iv[0], mid)
+            else:
+                mid = (lat_iv[0] + lat_iv[1]) / 2
+                lat_iv = (mid, lat_iv[1]) if cd & mask else (lat_iv[0], mid)
+            is_even = not is_even
+    return (lat_iv[0] + lat_iv[1]) / 2, (lon_iv[0] + lon_iv[1]) / 2
 
 FEATURES = [
     "geohash", "geo_p4", "geo_p5",
@@ -34,7 +58,10 @@ DEFAULT_WEATHER = "Sunny"          # training-set mode
 
 
 def decode_geohash(gh: str) -> tuple[float, float]:
-    lat, lon = geohash2.decode_exactly(gh)[:2]
+    if geohash2 is not None:
+        lat, lon = geohash2.decode_exactly(gh)[:2]
+    else:
+        lat, lon = _decode_exactly(gh)
     return float(lat), float(lon)
 
 
