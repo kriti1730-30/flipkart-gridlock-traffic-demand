@@ -8,7 +8,6 @@ weather.
 
 | | |
 |---|---|
-| **Live demo** | [huggingface.co/spaces/kritik2430/gridlock-traffic-demand](https://huggingface.co/spaces/kritik2430/gridlock-traffic-demand) |
 | **Model weights** | [huggingface.co/kritik2430/gridlock-traffic-demand](https://huggingface.co/kritik2430/gridlock-traffic-demand) |
 | **Cross-validated R²** | **0.943** (5-fold, 77,299 segment-slots; competition score 94.31) |
 | **Cross-validated MAE** | 0.022 on a 0–1 demand scale |
